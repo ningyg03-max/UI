@@ -1,8 +1,15 @@
-# Sona Music — 音乐 App UI 概念设计
+# Sona Music — Galaxy S26 Ultra 音乐 App UI 概念设计
 
-一套面向移动端的可点击高保真音乐 App 原型。设计参考 Oto Music 的 Material 温度与本地曲库掌控感，同时吸收 Apple Music 的编辑式排版、留白、专辑驱动色彩与沉浸播放体验。
+一套面向 Samsung Galaxy S26 Ultra 的可点击高保真音乐 App 原型。设计参考 Oto Music 的 Material 温度与本地曲库掌控感，同时吸收 Apple Music 的编辑式排版、留白、专辑驱动色彩与沉浸播放体验。
 
 ![Sona Music UI 总览](preview/overview.png)
+
+## 目标设备：Samsung Galaxy S26 Ultra
+
+- 设备画布采用 6.9 英寸 19.5:9 比例：外框 `408 × 863px`，屏幕有效区域 `390 × 845px`，贴近 S26 Ultra 的宽屏机身比例。
+- 外观改为更利落的平直金属中框、较克制的大圆角、窄边框与居中挖孔前摄，移除 iPhone 灵动岛造型。
+- 音量键与电源键统一放在机身右侧，底部使用 112px 宽的 One UI 风格手势条。
+- 字体栈优先 `SamsungOne` / `Roboto`，在 Windows 上回退到 Segoe UI Variable；状态栏与页面边距按 390px 逻辑宽度重新适配。
 
 ## 立即体验
 
@@ -76,6 +83,6 @@ Start-Process .\index.html
 
 ## 设计关键词
 
-`Album-first color` · `Material warmth` · `Editorial restraint` · `Thumb-zone controls` · `Local but limitless`
+`Galaxy S26 Ultra` · `Album-first color` · `Material warmth` · `Editorial restraint` · `Thumb-zone controls` · `Local but limitless`
 
-本项目为原创概念设计。Oto Music 与 Apple Music 仅作为产品方向参考，未使用其商标、界面素材或受版权保护的专辑封面。
+本项目为原创概念设计。Oto Music 与 Apple Music 仅作为产品方向参考，Samsung Galaxy S26 Ultra 仅作为目标设备画布，未使用其商标、界面素材或受版权保护的专辑封面。

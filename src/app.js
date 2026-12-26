@@ -117,7 +117,7 @@ const META = {
     desc: '封面占据视觉中心，其余一切退到半透明玻璃之后。进度、喜欢、歌词与队列均落在拇指热区。',
     tags: ['Album-reactive Glow', 'Glass Controls', 'Up Next Preview', 'One-tap Lyrics'], features: ['同一张封面被放大并模糊成整屏环境光，光晕与控件强调色随专辑动态切换。', '播放键使用 67px 实体白圆与专辑色光环，和周围半透明控件形成明确主次。', '默认展示无损标识；曲目下方增加 Up next 预览，底部保留歌词、投放与队列入口。'],
     palette: ['#0B0910', '#32182F', '#FF6B5C', '#FFFFFF', '#8D7DFF'], paletteName: 'Velvet Dusk', paletteCode: 'NP-01',
-    rows: [['Artwork', '328 × 328 px'], ['Primary action', '67 px circle'], ['Up next row', '46 px glass'], ['Progress height', '4 px']],
+    rows: [['Artwork', '344 × 344 px'], ['Primary action', '67 px circle'], ['Up next row', '46 px glass'], ['Progress height', '4 px']],
     meter: ['Thumb-zone comfort', 95, 'Excellent'], tryTitle: 'Press play, skip tracks, drag the timeline.', tryText: '点击播放键切换状态，点进度条任意位置跳转，点右上角爱心收藏，或切歌观察封面与背景联动。'
   },
   lyrics: {
@@ -183,7 +183,7 @@ function statusBar() {
   return `<div class='status-bar'><span class='status-time'>9:41</span><div class='status-icons'>${signal}${wifi}${battery}</div></div>`;
 }
 const homeIndicator = () => `<div class='home-indicator'></div>`;
-const island = () => `<div class='dynamic-island'></div>`;
+const frontCamera = () => `<div class='punch-hole' aria-hidden='true'></div>`;
 
 function tabbar(active) {
   const tabs = [
@@ -218,7 +218,7 @@ function homeTemplate() {
   ];
   const quick = ['neon-0', 'slow-0', 'rain-0', 'paper-0'];
   return `<div class='screen home-screen' data-screen='home'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='screen-scroll home-scroll'>
       <div class='home-header'>
         <div class='profile'><div class='avatar'>Y</div><div><small>Good evening</small><b>Yuki</b></div></div>
@@ -279,7 +279,7 @@ function libraryContent() {
 function libraryTemplate() {
   const tabs = [['albums', 'Albums'], ['artists', 'Artists'], ['songs', 'Songs'], ['playlists', 'Playlists']];
   return `<div class='screen library-screen' data-screen='library'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='screen-scroll library-scroll'>
       <div class='screen-topline'><div><small>Your collection</small><h1>Your <em>Library.</em></h1></div><div class='topline-actions'><button class='icon-btn' type='button' data-action='tab' data-tab='search' aria-label='Search library'>${ic('search')}</button><button class='icon-btn' type='button' data-action='toast' data-message='Sorted by recently added' aria-label='Sort library'>${ic('sort')}</button></div></div>
       <div class='library-summary'>
@@ -343,7 +343,7 @@ function searchDynamic() {
 
 function searchTemplate() {
   return `<div class='screen search-screen' data-screen='search'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='screen-scroll search-scroll'>
       <div class='search-top'><div><small>Explore</small><h1>Find something <em>new.</em></h1></div><div class='search-avatar'>Y</div></div>
       <div class='search-bar'>${ic('search')}<input id='search-input' type='search' autocomplete='off' placeholder='Artists, songs, moods...' value='${esc(state.query)}' aria-label='Search music'>${state.query ? `<button class='search-clear' type='button' data-action='clear-search' aria-label='Clear search'>${ic('x')}</button>` : ''}</div>
@@ -361,7 +361,7 @@ function playerTemplate() {
   const nextTrack = getTrack(state.queue[(queueIndex + 1) % Math.max(1, state.queue.length)] || track.id);
   const accent = track.accent || '#ff6557';
   return `<div class='screen np-screen is-dark-chrome' data-screen='player' style='--accent:${accent}'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='np-atmosphere'><img class='np-bg' src='${track.cover}' alt=''><div class='np-shade'></div></div>
     <div class='np-content'>
       <div class='np-top'>
@@ -415,7 +415,7 @@ function lyricsTemplate() {
   const pct = Math.max(0, Math.min(100, state.progress / track.duration * 100));
   const active = lyricIndexFor(state.progress);
   return `<div class='screen lyrics-screen is-dark-chrome' data-screen='lyrics' style='--accent:${track.accent}'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='np-atmosphere'><img class='np-bg' src='${track.cover}' alt=''><div class='np-shade'></div></div>
     <div class='lyrics-content'>
       <div class='lyrics-top'>
@@ -445,7 +445,7 @@ function albumTemplate() {
   const album = currentAlbum();
   const activeAlbum = currentTrack().albumId === album.id;
   return `<div class='screen album-screen' data-screen='album' style='--accent:${album.accent}'>
-    ${statusBar()}${island()}
+    ${statusBar()}${frontCamera()}
     <div class='screen-scroll album-scroll'>
       <div class='album-hero' style='background:linear-gradient(155deg,${album.colors[0]},${album.colors[1]} 48%,${album.colors[2]})'>
         <img class='album-hero-bg' src='${album.cover}' alt=''>
