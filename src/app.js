@@ -123,10 +123,10 @@ const META = {
   lyrics: {
     index: '03', title: 'Live Lyrics', h1: 'Live', h1em: 'Lyrics.', cn: '沉浸歌词', glow: 'rgba(141, 125, 255, .2)',
     desc: '歌词不是独立工具，而是播放器的第二种情绪视图。当前句放大提亮并附中文翻译，其余句子退成环境。',
-    tags: ['Focus Typography', 'Bilingual Lines', 'Tap to Seek'], features: ['当前句使用 27px 粗体与暖色光晕，前后句逐级衰减并轻微虚化。', '只有当前句显示中文翻译，避免双语信息同时挤占注意力。', '每一行歌词都是可点击的时间点，播放时逐行自动推进。'],
+    tags: ['Focus Typography', 'Bilingual Lines', 'Tap to Seek', 'Idle Immersion'], features: ['当前句使用 27px 粗体与暖色光晕，前后句逐级衰减并轻微虚化。', '只有当前句显示中文翻译，避免双语信息同时挤占注意力。', '每一行歌词都是可点击的时间点；播放中 3 秒无操作后底部控制自动淡出，轻触歌词区恢复，暂停时保持常驻。'],
     palette: ['#0A0810', '#2B1638', '#FF7C69', '#FFFFFF', '#B5A8FF'], paletteName: 'After-hours Glow', paletteCode: 'LY-02',
     rows: [['Active line', '27 / 31 px'], ['Translation', '11.5 / 17 px'], ['Line rhythm', '15 px gap'], ['Edge fade', '28 px']],
-    meter: ['Reading focus', 90, 'Calm'], tryTitle: 'Tap any lyric line to jump there.', tryText: '点击任意一句歌词即可跳转到对应时间；再按右下角播放键，观察高亮句随时间自动移动。'
+    meter: ['Reading focus', 90, 'Calm'], tryTitle: 'Tap any lyric line to jump there.', tryText: '点击任意一句歌词即可跳转到对应时间；播放时等待 3 秒，底部控制会自动淡出，轻触歌词区可重新唤出，暂停时保持显示。'
   },
   library: {
     index: '04', title: 'Library', h1: 'Your', h1em: 'Library.', cn: '本地与云端曲库', glow: 'rgba(95, 224, 188, .17)',
@@ -160,8 +160,12 @@ const state = {
   theme: 'dark', view: 'showcase', screen: 'home', albumId: 'velvet', returnScreen: 'home', albumReturn: 'library',
   queue: ALBUMS[0].tracks.map(track => track.id), currentTrackId: ALBUMS[0].tracks[0].id, progress: 72,
   isPlaying: true, liked: { 'velvet-0': true }, shuffle: false, repeat: false,
-  libraryTab: 'albums', query: '', mood: 'For you', settingsOpen: false, quality: 'Lossless', gapless: true, autoplay: true
+  libraryTab: 'albums', query: '', mood: 'For you', settingsOpen: false, quality: 'Lossless', gapless: true, autoplay: true,
+  lyricsControlsHidden: false
 };
+
+const LYRICS_IDLE_DELAY = 3000;
+let lyricsIdleTimer = null;
 
 const byId = id => document.getElementById(id);
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
@@ -410,10 +414,12 @@ function lyricIndexFor(progress) {
   return index;
 }
 
-function lyricsTemplate() {
+function lyricsTemplate(staticMode = false) {
   const track = currentTrack();
   const pct = Math.max(0, Math.min(100, state.progress / track.duration * 100));
   const active = lyricIndexFor(state.progress);
+  const hideControls = !staticMode && state.view === 'focus' && state.screen === 'lyrics' && state.lyricsControlsHidden;
+  const hiddenAttrs = hideControls ? ' aria-hidden=\'true\' inert' : '';
   return `<div class='screen lyrics-screen is-dark-chrome' data-screen='lyrics' style='--accent:${track.accent}'>
     ${statusBar()}${frontCamera()}
     <div class='np-atmosphere'><img class='np-bg' src='${track.cover}' alt=''><div class='np-shade'></div></div>
@@ -426,7 +432,7 @@ function lyricsTemplate() {
       <div class='lyrics-stage'>
         <div class='lyrics-list'>${LYRICS.map((line, index) => `<button class='lyric-line ${index < active ? 'is-past' : ''} ${index === active ? 'is-active' : ''} ${index === active + 1 ? 'is-next' : ''}' type='button' data-action='seek-lyric' data-time='${line.t}' data-line='${index}' data-cn='${line.cn}'><span>${line.en}</span></button>`).join('')}</div>
       </div>
-      <div class='lyrics-bottom'>
+      <div class='lyrics-bottom${hideControls ? ' is-idle-hidden' : ''}'${hiddenAttrs}>
         <div class='lyrics-progress'><i data-progress-fill style='width:${pct}%'></i></div>
         <div class='lyrics-controls-row'>
           <button class='lyrics-mini-btn' type='button' data-action='prev' aria-label='Previous track'>${ic('prev')}</button>
@@ -493,7 +499,7 @@ function renderPhone(screen, staticMode = false) {
   let html;
   if (screen === 'home') html = homeTemplate();
   else if (screen === 'player') html = playerTemplate();
-  else if (screen === 'lyrics') html = lyricsTemplate();
+  else if (screen === 'lyrics') html = lyricsTemplate(staticMode);
   else if (screen === 'library') html = libraryTemplate();
   else if (screen === 'search') html = searchTemplate();
   else html = albumTemplate();
@@ -576,15 +582,64 @@ function syncNav() {
 
 function setView(view) {
   state.view = view;
+  if (view !== 'focus') leaveLyricsIdleMode();
   document.body.dataset.view = view;
   byId('showcase-view').hidden = view !== 'showcase';
   byId('focus-view').hidden = view !== 'focus';
   syncNav();
 }
 
+function isLyricsIdleContext() {
+  return state.view === 'focus' && state.screen === 'lyrics';
+}
+
+function clearLyricsIdleTimer() {
+  clearTimeout(lyricsIdleTimer);
+  lyricsIdleTimer = null;
+}
+
+function leaveLyricsIdleMode() {
+  clearLyricsIdleTimer();
+  state.lyricsControlsHidden = false;
+}
+
+function syncLyricsControlsVisibility() {
+  const panel = document.querySelector('#focus-phone .lyrics-bottom');
+  if (!panel) return;
+  const hidden = isLyricsIdleContext() && state.lyricsControlsHidden;
+  panel.classList.toggle('is-idle-hidden', hidden);
+  if (hidden) {
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('inert', '');
+    if (panel.contains(document.activeElement)) document.activeElement.blur();
+  } else {
+    panel.removeAttribute('aria-hidden');
+    panel.removeAttribute('inert');
+  }
+}
+
+function scheduleLyricsControlsIdle() {
+  clearLyricsIdleTimer();
+  if (!isLyricsIdleContext() || !state.isPlaying) return;
+  lyricsIdleTimer = setTimeout(() => {
+    lyricsIdleTimer = null;
+    if (!isLyricsIdleContext() || !state.isPlaying) return;
+    state.lyricsControlsHidden = true;
+    syncLyricsControlsVisibility();
+  }, LYRICS_IDLE_DELAY);
+}
+
+function showLyricsControls(schedule = true) {
+  state.lyricsControlsHidden = false;
+  clearLyricsIdleTimer();
+  syncLyricsControlsVisibility();
+  if (schedule) scheduleLyricsControlsIdle();
+}
+
 function renderFocusPhone() {
   const shell = byId('focus-phone');
   if (shell) shell.innerHTML = renderPhone(state.screen, false);
+  syncLyricsControlsVisibility();
 }
 
 function renderFocus() {
@@ -592,8 +647,11 @@ function renderFocus() {
   byId('focus-notes').innerHTML = focusNotesTemplate(meta);
   byId('focus-specs').innerHTML = focusSpecsTemplate(meta);
   byId('focus-title-small').textContent = meta.title;
+  clearLyricsIdleTimer();
+  state.lyricsControlsHidden = false;
   renderFocusPhone();
   syncNav();
+  if (state.screen === 'lyrics') scheduleLyricsControlsIdle();
 }
 
 function openShowcase() {
@@ -637,6 +695,8 @@ function updatePlayIcons() {
 function togglePlay() {
   state.isPlaying = !state.isPlaying;
   updatePlayIcons();
+  if (!isLyricsIdleContext()) return;
+  showLyricsControls(state.isPlaying);
 }
 
 function syncProgressUI() {
@@ -823,9 +883,24 @@ function handleAction(element, event) {
       break;
     default: break;
   }
+  if (isLyricsIdleContext()) {
+    if (state.lyricsControlsHidden) showLyricsControls();
+    else scheduleLyricsControlsIdle();
+  }
 }
 
 function handleClick(event) {
+  if (isLyricsIdleContext() && event.target.closest('.lyrics-screen')) {
+    if (state.lyricsControlsHidden) {
+      const topAction = event.target.closest('.lyrics-top [data-action]');
+      if (!topAction) {
+        showLyricsControls();
+        return;
+      }
+    } else {
+      scheduleLyricsControlsIdle();
+    }
+  }
   const routeElement = event.target.closest('[data-route]');
   if (routeElement) {
     if (routeElement.dataset.route === 'showcase') openShowcase();
