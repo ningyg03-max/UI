@@ -76,17 +76,29 @@ const ALL_TRACKS = ALBUMS.flatMap(album => album.tracks);
 
 const LYRICS = [
   { t: 0, en: 'Streetlights hum in amber tones', cn: '街灯在琥珀色里低吟' },
+  { t: 8, en: 'Windows soften into gold', cn: '窗沿柔和成金色' },
   { t: 16, en: 'Your shadow dances on the stone', cn: '你的影子在石板上起舞' },
+  { t: 25, en: 'We trade our worries for a song', cn: '我们把心事换成一首歌' },
   { t: 33, en: 'We let the evening take its time', cn: '我们任夜色慢慢流淌' },
+  { t: 41, en: 'The city fades behind the blinds', cn: '城市在百叶窗后褪色' },
   { t: 49, en: 'Two glasses touched with lemon rind', cn: '两只酒杯轻碰，带着柠檬香' },
+  { t: 57, en: 'A little spark we left behind', cn: '我们遗落的一点微光' },
   { t: 66, en: 'Stay with me in the velvet hours', cn: '在丝绒般的夜色里，与我停留' },
+  { t: 75, en: 'Let the world go quiet now', cn: '让世界此刻安静下来' },
   { t: 84, en: 'Where every heartbeat slows', cn: '让每一次心跳都慢下来' },
+  { t: 92, en: 'No need to speak, no need to move', cn: '不必开口，也不必移动' },
   { t: 101, en: 'We are painting gold on empty walls', cn: '我们在空白的墙上描摹金色' },
+  { t: 110, en: 'With every breath the colors bloom', cn: '每一次呼吸都让色彩盛开' },
   { t: 119, en: 'And letting all the quiet glow', cn: '让所有寂静都发出微光' },
+  { t: 129, en: 'Hold this moment, don\'t let go', cn: '留住此刻，别放开' },
   { t: 140, en: 'Morning waits beyond the door', cn: '清晨在门外静静等候' },
+  { t: 150, en: 'But the night is still ours to keep', cn: '但夜色仍属于我们' },
   { t: 160, en: 'But we have never felt so sure', cn: '而我们从未如此笃定' },
+  { t: 171, en: 'Every shadow turns to lace', cn: '每一道影子都化作蕾丝' },
   { t: 183, en: 'Stay with me in the velvet hours', cn: '在丝绒般的夜色里，与我停留' },
-  { t: 205, en: 'Let the quiet glow', cn: '让寂静发出微光' }
+  { t: 194, en: 'Let the silence sing our name', cn: '让寂静唱出我们的名字' },
+  { t: 205, en: 'Let the quiet glow', cn: '让寂静发出微光' },
+  { t: 216, en: 'Until the last light fades away', cn: '直到最后一缕光隐去' }
 ];
 
 const GENRES = [
@@ -123,10 +135,10 @@ const META = {
   lyrics: {
     index: '03', title: 'Live Lyrics', h1: 'Live', h1em: 'Lyrics.', cn: '沉浸歌词', glow: 'rgba(141, 125, 255, .2)',
     desc: '歌词不是独立工具，而是播放器的第二种情绪视图。当前句放大提亮并附中文翻译，其余句子退成环境。',
-    tags: ['Focus Typography', 'Bilingual Lines', 'Tap to Seek', 'Idle Immersion'], features: ['当前句使用 27px 粗体与暖色光晕，前后句逐级衰减并轻微虚化。', '只有当前句显示中文翻译，避免双语信息同时挤占注意力。', '每一行歌词都是可点击的时间点；播放中 3 秒无操作后底部控制自动淡出，轻触歌词区恢复，暂停时保持常驻。'],
+    tags: ['Focus Typography', 'Bilingual Lines', 'Tap to Seek', 'Idle Immersion'], features: ['当前句使用 27px 粗体与暖色光晕，前后句逐级衰减并轻微虚化。', '只有当前句显示中文翻译，避免双语信息同时挤占注意力。', '每一行歌词都是可点击的时间点；播放中 3 秒无操作后底栏收起、歌词视口展开显示更多上下文，轻触歌词区恢复，暂停时保持常驻。'],
     palette: ['#0A0810', '#2B1638', '#FF7C69', '#FFFFFF', '#B5A8FF'], paletteName: 'After-hours Glow', paletteCode: 'LY-02',
     rows: [['Active line', '27 / 31 px'], ['Translation', '11.5 / 17 px'], ['Line rhythm', '15 px gap'], ['Edge fade', '28 px']],
-    meter: ['Reading focus', 90, 'Calm'], tryTitle: 'Tap any lyric line to jump there.', tryText: '点击任意一句歌词即可跳转到对应时间；播放时等待 3 秒，底部控制会自动淡出，轻触歌词区可重新唤出，暂停时保持显示。'
+    meter: ['Reading focus', 90, 'Calm'], tryTitle: 'Tap any lyric line to jump there.', tryText: '点击任意一句歌词即可跳转到对应时间；播放时等待 3 秒，底栏会自动收起并露出更多歌词，轻触歌词区可重新唤出，暂停时保持显示。'
   },
   library: {
     index: '04', title: 'Library', h1: 'Your', h1em: 'Library.', cn: '本地与云端曲库', glow: 'rgba(95, 224, 188, .17)',
@@ -166,6 +178,7 @@ const state = {
 
 const LYRICS_IDLE_DELAY = 3000;
 let lyricsIdleTimer = null;
+let lyricsResizeObserver = null;
 
 const byId = id => document.getElementById(id);
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
@@ -433,14 +446,18 @@ function lyricsTemplate(staticMode = false) {
         <div class='lyrics-list'>${LYRICS.map((line, index) => `<button class='lyric-line ${index < active ? 'is-past' : ''} ${index === active ? 'is-active' : ''} ${index === active + 1 ? 'is-next' : ''}' type='button' data-action='seek-lyric' data-time='${line.t}' data-line='${index}' data-cn='${line.cn}'><span>${line.en}</span></button>`).join('')}</div>
       </div>
       <div class='lyrics-bottom${hideControls ? ' is-idle-hidden' : ''}'${hiddenAttrs}>
-        <div class='lyrics-progress'><i data-progress-fill style='width:${pct}%'></i></div>
-        <div class='lyrics-controls-row'>
-          <button class='lyrics-mini-btn' type='button' data-action='prev' aria-label='Previous track'>${ic('prev')}</button>
-          <button class='lyrics-play' type='button' data-action='toggle-play' data-play-toggle aria-label='Play or pause'>${ic(state.isPlaying ? 'pause' : 'play', state.isPlaying ? 'use-pause' : 'use-play')}</button>
-          <button class='lyrics-mini-btn' type='button' data-action='next' aria-label='Next track'>${ic('next')}</button>
+        <div class='lyrics-bottom-inner'>
+          <div class='lyrics-bottom-content'>
+            <div class='lyrics-progress'><i data-progress-fill style='width:${pct}%'></i></div>
+            <div class='lyrics-controls-row'>
+              <button class='lyrics-mini-btn' type='button' data-action='prev' aria-label='Previous track'>${ic('prev')}</button>
+              <button class='lyrics-play' type='button' data-action='toggle-play' data-play-toggle aria-label='Play or pause'>${ic(state.isPlaying ? 'pause' : 'play', state.isPlaying ? 'use-pause' : 'use-play')}</button>
+              <button class='lyrics-mini-btn' type='button' data-action='next' aria-label='Next track'>${ic('next')}</button>
+            </div>
+            <div class='lyrics-times'><span data-time-current>${formatTime(state.progress)}</span><span data-time-remaining>-${formatTime(track.duration - state.progress)}</span></div>
+            <div class='lyrics-source'>Synced lyrics · Sona Lyric Engine</div>
+          </div>
         </div>
-        <div class='lyrics-times'><span data-time-current>${formatTime(state.progress)}</span><span data-time-remaining>-${formatTime(track.duration - state.progress)}</span></div>
-        <div class='lyrics-source'>Synced lyrics · Sona Lyric Engine</div>
       </div>
     </div>
     ${homeIndicator()}
@@ -476,6 +493,20 @@ function albumTemplate() {
     <div class='album-dock'><div class='mini-player' data-action='open-player'><img class='mini-cover' src='${currentTrack().cover}' alt=''><div class='mini-copy'><b>${currentTrack().title}</b><span>${currentTrack().artist} · ${currentTrack().album}</span></div><div class='eq-bars ${state.isPlaying ? '' : 'is-paused'}'><i></i><i></i><i></i><i></i></div><button class='mini-toggle' type='button' data-action='toggle-play' data-play-toggle aria-label='Play or pause'>${ic(state.isPlaying ? 'pause' : 'play')}</button><span class='mini-progress' data-mini-progress style='${miniProgressStyle(currentTrack())}'></span></div></div>
     ${homeIndicator()}
   </div>`;
+}
+
+function syncLyricsPosition(root = document) {
+  if (!root) return;
+  root.querySelectorAll('.lyrics-stage').forEach(stage => {
+    const list = stage.querySelector('.lyrics-list');
+    const active = list ? list.querySelector('.lyric-line.is-active') : null;
+    if (!list || !active) return;
+    const activeCenter = active.offsetTop + active.offsetHeight / 2;
+    const targetCenter = stage.clientHeight * 0.42;
+    const minShift = Math.min(0, stage.clientHeight - list.offsetHeight);
+    const shift = Math.max(minShift, Math.min(0, targetCenter - activeCenter));
+    list.style.setProperty('--lyrics-shift', shift.toFixed(1) + 'px');
+  });
 }
 
 function settingsSheetTemplate() {
@@ -521,7 +552,9 @@ function phoneCardTemplate(screen) {
 }
 
 function renderShowcase() {
-  byId('phone-grid').innerHTML = SCREEN_ORDER.map(phoneCardTemplate).join('');
+  const grid = byId('phone-grid');
+  grid.innerHTML = SCREEN_ORDER.map(phoneCardTemplate).join('');
+  syncLyricsPosition(grid);
 }
 
 function focusNotesTemplate(meta) {
@@ -601,6 +634,22 @@ function clearLyricsIdleTimer() {
 function leaveLyricsIdleMode() {
   clearLyricsIdleTimer();
   state.lyricsControlsHidden = false;
+  disconnectLyricsObserver();
+}
+
+function disconnectLyricsObserver() {
+  if (!lyricsResizeObserver) return;
+  lyricsResizeObserver.disconnect();
+  lyricsResizeObserver = null;
+}
+
+function observeLyricsStage() {
+  disconnectLyricsObserver();
+  if (!isLyricsIdleContext() || !window.ResizeObserver) return;
+  const stage = document.querySelector('#focus-phone .lyrics-stage');
+  if (!stage) return;
+  lyricsResizeObserver = new ResizeObserver(() => syncLyricsPosition(byId('focus-phone')));
+  lyricsResizeObserver.observe(stage);
 }
 
 function syncLyricsControlsVisibility() {
@@ -639,7 +688,13 @@ function showLyricsControls(schedule = true) {
 function renderFocusPhone() {
   const shell = byId('focus-phone');
   if (shell) shell.innerHTML = renderPhone(state.screen, false);
+  if (!isLyricsIdleContext()) {
+    disconnectLyricsObserver();
+    return;
+  }
   syncLyricsControlsVisibility();
+  syncLyricsPosition(shell);
+  observeLyricsStage();
 }
 
 function renderFocus() {

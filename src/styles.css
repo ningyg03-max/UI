@@ -631,17 +631,19 @@ body[data-theme='light'] .mini-player { box-shadow: var(--mini-shadow), inset 0 
 .lyrics-mini span { display: block; margin-top: 2px; overflow: hidden; color: rgba(255, 255, 255, .55); font-size: 8.5px; text-overflow: ellipsis; white-space: nowrap; }
 .lyrics-badge { height: 27px; padding: 0 9px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .86); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(16px); }
 .lyrics-badge i { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 68%, white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); }
-.lyrics-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; overflow: hidden; padding: 4px 1px 10px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 24px), transparent 100%); }
+.lyrics-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow: hidden; padding: 4px 1px 10px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 24px), transparent 100%); }
 .lyrics-stage::before, .lyrics-stage::after { display: none; }
-.lyrics-list { width: 100%; display: flex; flex-direction: column; gap: 15px; }
+.lyrics-list { width: 100%; display: flex; flex-direction: column; gap: 15px; transform: translateY(var(--lyrics-shift, 0px)); }
 .lyric-line { display: block; width: 100%; padding: 0 2px 0 0; border: 0; background: transparent; color: rgba(255, 255, 255, .4); font-family: var(--font); font-size: 19px; line-height: 1.22; font-weight: 680; letter-spacing: -.03em; text-align: left; opacity: .64; filter: blur(.2px); transform-origin: left center; transition: color .35s ease, opacity .35s ease, font-size .35s var(--ease), filter .35s ease, transform .35s var(--ease); }
 .lyric-line.is-past { color: rgba(255, 255, 255, .82); opacity: .68; font-size: 18px; }
 .lyric-line.is-active { color: #fff; opacity: 1; font-size: 27px; line-height: 1.15; letter-spacing: -.04em; filter: none; text-shadow: 0 0 34px color-mix(in srgb, var(--accent) 38%, transparent), 0 2px 18px rgba(0, 0, 0, .24); transform: translateX(2px); }
 .lyric-line.is-next { color: rgba(255, 255, 255, .62); opacity: .76; font-size: 20px; }
 .lyric-line::after { content: attr(data-cn); display: none; margin-top: 7px; color: rgba(255, 255, 255, .66); font-family: var(--font-text); font-size: 11.5px; line-height: 1.45; font-weight: 450; letter-spacing: .02em; text-shadow: none; }
 .lyric-line.is-active::after { display: block; }
-.lyrics-bottom { padding: 4px 0 24px; transition: opacity .32s ease, transform .42s var(--ease), visibility .32s ease; }
-.lyrics-bottom.is-idle-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); }
+.lyrics-bottom { display: grid; grid-template-rows: 1fr; opacity: 1; transform: translateY(0); visibility: visible; transition: grid-template-rows .42s var(--ease), opacity .32s ease, transform .42s var(--ease), visibility .32s ease; }
+.lyrics-bottom-inner { min-height: 0; overflow: hidden; }
+.lyrics-bottom-content { padding: 4px 0 24px; }
+.lyrics-bottom.is-idle-hidden { grid-template-rows: 0fr; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); }
 .lyrics-progress { position: relative; height: 3px; margin-bottom: 13px; border-radius: 99px; background: rgba(255, 255, 255, .18); }
 .lyrics-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 68%, white), #fff); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 42%, transparent); transition: width .16s linear; }
 .lyrics-controls-row { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; }
