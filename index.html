@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='color-scheme' content='dark light'>
+  <title>Sona Music — UI Concept</title>
+  <link rel='stylesheet' href='src/styles.css'>
+</head>
+<body data-theme='dark' data-view='showcase'>
+  <svg class='svg-sprite' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>
+    <symbol id='i-play' viewBox='0 0 24 24'><path d='M7 4.8v14.4c0 .8.9 1.3 1.6.8l10.9-7.2c.6-.4.6-1.2 0-1.6L8.6 4c-.7-.5-1.6 0-1.6.8Z' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-pause' viewBox='0 0 24 24'><rect x='6.2' y='4.5' width='4.2' height='15' rx='1.4' fill='currentColor' stroke='none'/><rect x='13.6' y='4.5' width='4.2' height='15' rx='1.4' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-next' viewBox='0 0 24 24'><path d='m5 5 10 7-10 7Z' fill='currentColor' stroke='none'/><rect x='17' y='5' width='2.4' height='14' rx='1.2' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-prev' viewBox='0 0 24 24'><path d='m19 5-10 7 10 7Z' fill='currentColor' stroke='none'/><rect x='4.6' y='5' width='2.4' height='14' rx='1.2' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-home' viewBox='0 0 24 24'><path d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></symbol>
+    <symbol id='i-search' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/></symbol>
+    <symbol id='i-library' viewBox='0 0 24 24'><path d='M4.5 19.5V5.5'/><path d='M9.5 19.5V4.5'/><rect x='13.2' y='5.5' width='5.4' height='14' rx='1.2' transform='rotate(12 16 12.5)'/></symbol>
+    <symbol id='i-settings' viewBox='0 0 24 24'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z'/></symbol>
+    <symbol id='i-shuffle' viewBox='0 0 24 24'><path d='M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22'/><path d='m18 2 4 4-4 4'/><path d='M2 6h1.9c1.5 0 2.8.9 3.6 2.2'/><path d='M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8'/><path d='m18 14 4 4-4 4'/></symbol>
+    <symbol id='i-repeat' viewBox='0 0 24 24'><path d='m17 2 4 4-4 4'/><path d='M3 11v-1a4 4 0 0 1 4-4h14'/><path d='m7 22-4-4 4-4'/><path d='M21 13v1a4 4 0 0 1-4 4H3'/></symbol>
+    <symbol id='i-heart' viewBox='0 0 24 24'><path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z'/></symbol>
+    <symbol id='i-more' viewBox='0 0 24 24'><circle cx='5' cy='12' r='1.4' fill='currentColor' stroke='none'/><circle cx='12' cy='12' r='1.4' fill='currentColor' stroke='none'/><circle cx='19' cy='12' r='1.4' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-chevron-left' viewBox='0 0 24 24'><path d='m15 18-6-6 6-6'/></symbol>
+    <symbol id='i-chevron-right' viewBox='0 0 24 24'><path d='m9 18 6-6-6-6'/></symbol>
+    <symbol id='i-chevron-down' viewBox='0 0 24 24'><path d='m6 9 6 6 6-6'/></symbol>
+    <symbol id='i-arrow-up-right' viewBox='0 0 24 24'><path d='M7 17 17 7'/><path d='M7 7h10v10'/></symbol>
+    <symbol id='i-plus' viewBox='0 0 24 24'><path d='M12 5v14M5 12h14'/></symbol>
+    <symbol id='i-check' viewBox='0 0 24 24'><path d='m5 12 4.5 4.5L19 7'/></symbol>
+    <symbol id='i-clock' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></symbol>
+    <symbol id='i-download' viewBox='0 0 24 24'><path d='M12 3v12'/><path d='m7 10 5 5 5-5'/><path d='M4 20h16'/></symbol>
+    <symbol id='i-lyrics' viewBox='0 0 24 24'><path d='M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z'/><path d='M9 10h7M9 14h4'/></symbol>
+    <symbol id='i-cast' viewBox='0 0 24 24'><path d='M4 6h16v11h-5'/><path d='M4 14a6 6 0 0 1 6 6'/><path d='M4 10a10 10 0 0 1 10 10'/><circle cx='4' cy='20' r='.8' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-queue' viewBox='0 0 24 24'><path d='M4 6h16M4 12h10M4 18h7'/><path d='m16 15 5 3-5 3z' fill='currentColor' stroke='none'/></symbol>
+    <symbol id='i-sparkles' viewBox='0 0 24 24'><path d='m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4Z'/><path d='m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8Z'/><path d='m5 14 .7 1.8 1.8.7-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7Z'/></symbol>
+    <symbol id='i-headphones' viewBox='0 0 24 24'><path d='M4 14v-2a8 8 0 0 1 16 0v2'/><path d='M4 14h3v6H5a1 1 0 0 1-1-1Z'/><path d='M20 14h-3v6h2a1 1 0 0 0 1-1Z'/></symbol>
+    <symbol id='i-sliders' viewBox='0 0 24 24'><path d='M4 6h10M18 6h2M4 12h3M11 12h9M4 18h7M15 18h5'/><circle cx='16' cy='6' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='13' cy='18' r='2'/></symbol>
+    <symbol id='i-sun' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></symbol>
+    <symbol id='i-moon' viewBox='0 0 24 24'><path d='M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z'/></symbol>
+    <symbol id='i-bell' viewBox='0 0 24 24'><path d='M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9'/><path d='M10 21h4'/></symbol>
+    <symbol id='i-sort' viewBox='0 0 24 24'><path d='M8 4v16M4 8l4-4 4 4'/><path d='M16 20V4M12 16l4 4 4-4'/></symbol>
+    <symbol id='i-folder' viewBox='0 0 24 24'><path d='M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/></symbol>
+    <symbol id='i-x' viewBox='0 0 24 24'><path d='m6 6 12 12M18 6 6 18'/></symbol>
+    <symbol id='i-disc' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='2.5'/><path d='M12 3a9 9 0 0 1 8.2 5.3'/><path d='M4 15.5A9 9 0 0 0 12 21'/></symbol>
+    <symbol id='i-user' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/></symbol>
+    <symbol id='i-wave' viewBox='0 0 24 24'><path d='M3 12h2l2-6 3 12 3-15 3 18 2-9h3'/></symbol>
+  </svg>
+
+  <div class='app-shell'>
+    <aside class='sidebar'>
+      <div class='brand'>
+        <div class='brand-mark' aria-hidden='true'><span></span><span></span><span></span><span></span></div>
+        <div class='brand-copy'>
+          <div class='brand-name'>sona<span>.</span></div>
+          <p>music, in your own light.</p>
+        </div>
+      </div>
+
+      <nav class='side-nav' aria-label='Prototype navigation'>
+        <p class='nav-label'>Workspace</p>
+        <button class='nav-item is-active' type='button' data-route='showcase'>
+          <span class='nav-index'>00</span><span class='nav-text'>Showcase</span><span class='nav-pip'></span>
+        </button>
+        <p class='nav-label'>App screens</p>
+        <button class='nav-item' type='button' data-route='home'><span class='nav-index'>01</span><span class='nav-text'>Home</span><span class='nav-pip'></span></button>
+        <button class='nav-item' type='button' data-route='player'><span class='nav-index'>02</span><span class='nav-text'>Now Playing</span><span class='nav-pip'></span></button>
+        <button class='nav-item' type='button' data-route='lyrics'><span class='nav-index'>03</span><span class='nav-text'>Live Lyrics</span><span class='nav-pip'></span></button>
+        <button class='nav-item' type='button' data-route='library'><span class='nav-index'>04</span><span class='nav-text'>Library</span><span class='nav-pip'></span></button>
+        <button class='nav-item' type='button' data-route='search'><span class='nav-index'>05</span><span class='nav-text'>Explore</span><span class='nav-pip'></span></button>
+        <button class='nav-item' type='button' data-route='album'><span class='nav-index'>06</span><span class='nav-text'>Album Detail</span><span class='nav-pip'></span></button>
+      </nav>
+
+      <div class='mix-card'>
+        <div class='mix-card-head'><span>Design mix</span><span>01</span></div>
+        <div class='mix-bars'><span style='width:48%'></span><span style='width:52%'></span></div>
+        <div class='mix-legend'><span><i class='dot dot-oto'></i>Oto Music <b>48%</b></span><span><i class='dot dot-apple'></i>Apple Music <b>52%</b></span></div>
+        <p>Material warmth and local-library control, balanced with editorial restraint.</p>
+      </div>
+
+      <div class='side-footer'>
+        <button class='theme-toggle' id='theme-toggle' type='button' aria-label='切换深浅主题'>
+          <span class='toggle-label'><svg class='icon'><use href='#i-moon'></use></svg><span id='theme-label'>Dark studio</span></span>
+          <span class='toggle-track'><span class='toggle-knob'></span></span>
+        </button>
+        <p>Sona Music · Concept 1.0 · 2026</p>
+      </div>
+    </aside>
+
+    <main class='workspace'>
+      <header class='topbar'>
+        <div class='breadcrumb'><span>Sona Music</span><i>/</i><strong id='breadcrumb-current'>Showcase</strong></div>
+        <div class='topbar-actions'>
+          <span class='status-chip'><i></i>Interactive prototype</span>
+          <button class='top-button' id='top-theme-button' type='button' aria-label='切换深浅主题'><svg class='icon'><use href='#i-sun'></use></svg></button>
+        </div>
+      </header>
+
+      <section class='showcase-view' id='showcase-view'>
+        <div class='showcase-hero'>
+          <div class='hero-copy'>
+            <p class='eyebrow'><span>Mobile app · UI concept</span><i></i><span>06 screens</span></p>
+            <h1>Music, in your<br><em>own light.</em></h1>
+            <p class='hero-desc'>把 Oto Music 的 Material 温度与本地曲库掌控感，融入 Apple Music 的编辑式排版、留白与专辑色沉浸体验。</p>
+            <div class='hero-actions'>
+              <button class='primary-button' type='button' data-route='home'><span>Open interactive prototype</span><svg class='icon'><use href='#i-arrow-up-right'></use></svg></button>
+              <span class='hero-note'>点击任意屏幕，进入实时交互预览</span>
+            </div>
+          </div>
+          <div class='hero-art' aria-hidden='true'>
+            <div class='hero-disc disc-one'><img src='assets/velvet-hours.svg' alt=''></div>
+            <div class='hero-disc disc-two'><img src='assets/neon-tide.svg' alt=''></div>
+            <div class='hero-disc disc-three'><img src='assets/slow-bloom.svg' alt=''></div>
+            <div class='hero-orb'></div>
+          </div>
+          <div class='hero-stats'>
+            <div><strong>06</strong><span>Core screens</span></div>
+            <div><strong>02</strong><span>Color themes</span></div>
+            <div><strong>08</strong><span>Original covers</span></div>
+            <div><strong>100%</strong><span>Clickable</span></div>
+          </div>
+        </div>
+
+        <div class='section-heading showcase-heading'>
+          <div><p class='eyebrow'>The flow</p><h2>Six moments, one continuous rhythm.</h2></div>
+          <p>从发现音乐、沉浸播放，到管理本地曲库，统一使用 18px 边距、28px 大圆角与专辑驱动色彩。</p>
+        </div>
+
+        <div class='phone-grid' id='phone-grid'></div>
+
+        <section class='design-system' aria-labelledby='design-system-title'>
+          <div class='section-heading'>
+            <div><p class='eyebrow'>Design language</p><h2 id='design-system-title'>Warm material, quiet precision.</h2></div>
+            <p>界面不是舞台中央的装饰，而是让专辑封面与音乐情绪成为主角。</p>
+          </div>
+          <div class='system-grid'>
+            <article class='system-card palette-card'>
+              <div class='system-card-head'><span>01</span><h3>Color</h3></div>
+              <div class='swatches'>
+                <div><span style='background:#0b0c11'></span><b>Ink</b><small>#0B0C11</small></div>
+                <div><span style='background:#f6f3ed'></span><b>Porcelain</b><small>#F6F3ED</small></div>
+                <div><span style='background:#ff6557'></span><b>Ember</b><small>#FF6557</small></div>
+                <div><span style='background:#8d7dff'></span><b>Iris</b><small>#8D7DFF</small></div>
+                <div><span style='background:#5fe0bc'></span><b>Mint</b><small>#5FE0BC</small></div>
+              </div>
+              <p>主色始终由当前专辑提取；珊瑚橙作为默认动作色，其余颜色只用于情绪与分类。</p>
+            </article>
+            <article class='system-card type-card'>
+              <div class='system-card-head'><span>02</span><h3>Type</h3></div>
+              <div class='type-sample'><strong>Aa</strong><div><b>Editorial display</b><span>32 / 36 · -0.04em</span></div></div>
+              <div class='type-row'><span>Section title</span><b>20 / 24 · Semibold</b></div>
+              <div class='type-row'><span>Track title</span><b>15 / 20 · Medium</b></div>
+              <div class='type-row'><span>Metadata</span><b>12 / 16 · Regular</b></div>
+              <p>大标题强调情绪，正文保持克制；数字统一使用等宽数字，时间与进度不跳动。</p>
+            </article>
+            <article class='system-card principles-card'>
+              <div class='system-card-head'><span>03</span><h3>Principles</h3></div>
+              <ul>
+                <li><span>01</span><div><b>Album-first color</b><p>背景、按钮与光晕从封面自然延展，每个专辑都有自己的空气感。</p></div></li>
+                <li><span>02</span><div><b>Thumb-zone controls</b><p>高频控制集中在底部；播放器与歌词之间一步切换。</p></div></li>
+                <li><span>03</span><div><b>Local, but limitless</b><p>本地曲库、无损与下载状态被清晰呈现，不牺牲流媒体的精致感。</p></div></li>
+              </ul>
+            </article>
+            <article class='system-card motion-card'>
+              <div class='system-card-head'><span>04</span><h3>Motion &amp; feel</h3></div>
+              <div class='motion-demo' aria-hidden='true'>
+                <span style='--d:.1s'></span><span style='--d:.2s'></span><span style='--d:.3s'></span><span style='--d:.4s'></span><span style='--d:.5s'></span><span style='--d:.6s'></span><span style='--d:.7s'></span>
+              </div>
+              <div class='motion-specs'>
+                <div><b>260ms</b><span>Shared cover transition</span></div>
+                <div><b>0.96</b><span>Press scale feedback</span></div>
+                <div><b>34px</b><span>Blurred ambient glow</span></div>
+                <div><b>18px</b><span>Master horizontal margin</span></div>
+              </div>
+              <p>动效只服务于空间关系：封面进入播放器、迷你播放器展开、歌词逐行聚焦。</p>
+            </article>
+          </div>
+        </section>
+
+        <footer class='page-footer'>
+          <div class='footer-brand'><span class='footer-mark'></span><b>sona.</b></div>
+          <p>Designed as an original concept. Oto Music and Apple Music are referenced for product direction only.</p>
+          <span>Concept 01 / 2026</span>
+        </footer>
+      </section>
+
+      <section class='focus-view' id='focus-view' hidden>
+        <aside class='focus-notes' id='focus-notes'></aside>
+        <div class='focus-stage'>
+          <div class='focus-topline'><span><i></i>Live prototype</span><b id='focus-title-small'>Home</b><button id='back-to-overview' type='button'>All screens <svg class='icon'><use href='#i-arrow-up-right'></use></svg></button></div>
+          <div class='phone-shell focus-shell' id='focus-phone'></div>
+          <p class='focus-hint'>Click inside the phone — tabs, playback, lyrics and library are interactive.</p>
+        </div>
+        <aside class='focus-specs' id='focus-specs'></aside>
+      </section>
+    </main>
+  </div>
+
+  <div class='toast' id='toast' role='status' aria-live='polite'></div>
+  <script src='src/app.js'></script>
+</body>
+</html>

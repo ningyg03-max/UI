@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0f3034'/><stop offset='.52' stop-color='#16474a'/><stop offset='1' stop-color='#10292f'/></linearGradient>
+    <radialGradient id='orb1' cx='36%' cy='28%' r='74%'><stop offset='0' stop-color='#e2ffe7'/><stop offset='.42' stop-color='#84e4c4'/><stop offset='1' stop-color='#277f87'/></radialGradient>
+    <radialGradient id='orb2' cx='36%' cy='28%' r='74%'><stop offset='0' stop-color='#ffe7e9'/><stop offset='.4' stop-color='#ff9dae'/><stop offset='1' stop-color='#b34f78'/></radialGradient>
+    <filter id='b'><feGaussianBlur stdDeviation='30'/></filter>
+    <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .2'/></feComponentTransfer></filter>
+  </defs>
+  <rect width='600' height='600' fill='url(#bg)'/>
+  <circle cx='122' cy='468' r='160' fill='#3fd5be' opacity='.18' filter='url(#b)'/>
+  <circle cx='146' cy='170' r='83' fill='#7ee6b8' opacity='.74'/>
+  <circle cx='294' cy='242' r='134' fill='url(#orb1)' opacity='.86'/>
+  <circle cx='420' cy='366' r='152' fill='url(#orb2)' opacity='.86'/>
+  <circle cx='300' cy='270' r='196' fill='none' stroke='#eafff5' stroke-opacity='.3' stroke-width='1.5'/>
+  <path d='M50 408C152 356 230 390 310 428C398 470 486 464 560 412' fill='none' stroke='#e4fff6' stroke-opacity='.55' stroke-width='2.5' stroke-linecap='round'/>
+  <text x='46' y='62' fill='#d9fff2' font-family='Arial, Helvetica, sans-serif' font-size='17' font-weight='700' letter-spacing='6'>AIKO LANE</text>
+  <text x='46' y='550' fill='#f2fff9' font-family='Georgia, Times New Roman, serif' font-size='64' font-style='italic' letter-spacing='-3'>soft focus</text>
+  <rect width='600' height='600' filter='url(#grain)' opacity='.2'/>
+</svg>

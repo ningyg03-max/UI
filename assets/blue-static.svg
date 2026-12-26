@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2f66ff'/><stop offset='.48' stop-color='#1039d8'/><stop offset='1' stop-color='#090d54'/></linearGradient>
+    <radialGradient id='pink' cx='35%' cy='30%' r='70%'><stop offset='0' stop-color='#ffd2ec'/><stop offset='.34' stop-color='#ff72bd'/><stop offset='.75' stop-color='#d331ac'/><stop offset='1' stop-color='#6c1d9e'/></radialGradient>
+    <filter id='b'><feGaussianBlur stdDeviation='26'/></filter>
+    <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .25'/></feComponentTransfer></filter>
+  </defs>
+  <rect width='600' height='600' fill='url(#bg)'/>
+  <circle cx='146' cy='154' r='110' fill='#54e6ff' opacity='.3' filter='url(#b)'/>
+  <circle cx='388' cy='268' r='122' fill='url(#pink)'/>
+  <circle cx='388' cy='268' r='164' fill='none' stroke='#b9e9ff' stroke-opacity='.28' stroke-width='1.5'/>
+  <g fill='none' stroke-linecap='round'>
+    <path d='M0 338C58 304 86 304 124 338S190 372 252 338S320 304 382 338S454 372 516 338S574 308 620 326' stroke='#8eeaff' stroke-width='5'/>
+    <path d='M0 376C58 342 86 342 124 376S190 410 252 376S320 342 382 376S454 410 516 376S574 346 620 364' stroke='#f7f6ff' stroke-width='3'/>
+    <path d='M0 410C58 376 86 376 124 410S190 444 252 410S320 376 382 410S454 444 516 410S574 380 620 398' stroke='#70b9ff' stroke-width='7'/>
+    <path d='M0 450C58 416 86 416 124 450S190 484 252 450S320 416 382 450S454 484 516 450S574 420 620 438' stroke='#416cff' stroke-width='10'/>
+  </g>
+  <g fill='#d6f6ff'><circle cx='88' cy='94' r='2'/><circle cx='474' cy='94' r='1.5'/><circle cx='528' cy='176' r='2'/></g>
+  <text x='46' y='62' fill='#dfe9ff' font-family='Arial, Helvetica, sans-serif' font-size='17' font-weight='700' letter-spacing='6'>VELA</text>
+  <text x='46' y='550' fill='#f5f7ff' font-family='Arial, Helvetica, sans-serif' font-size='55' font-weight='900' letter-spacing='2'>BLUE STATIC</text>
+  <rect width='600' height='600' filter='url(#grain)' opacity='.22'/>
+</svg>

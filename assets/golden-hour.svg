@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1b281d'/><stop offset='.52' stop-color='#27341c'/><stop offset='1' stop-color='#101a15'/></linearGradient>
+    <radialGradient id='sun' cx='42%' cy='34%' r='68%'><stop offset='0' stop-color='#fffac2'/><stop offset='.35' stop-color='#ffd263'/><stop offset='.76' stop-color='#ff8f51'/><stop offset='1' stop-color='#e24d49'/></radialGradient>
+    <filter id='b'><feGaussianBlur stdDeviation='32'/></filter>
+    <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .22'/></feComponentTransfer></filter>
+  </defs>
+  <rect width='600' height='600' fill='url(#bg)'/>
+  <ellipse cx='438' cy='176' rx='170' ry='150' fill='#ffb14b' opacity='.28' filter='url(#b)'/>
+  <circle cx='390' cy='214' r='146' fill='url(#sun)'/>
+  <g fill='none' stroke='#e8d98c' stroke-linecap='round'>
+    <path d='M-20 460C98 370 200 400 294 470C376 532 486 516 620 422' stroke-width='2.5' opacity='.8'/>
+    <path d='M-20 504C110 426 208 452 300 512C398 576 514 548 620 474' stroke-width='1.5' opacity='.45'/>
+    <path d='M74 74C166 148 232 232 258 352' stroke-width='24' opacity='.86'/>
+    <path d='M74 74C120 182 136 266 122 350' stroke-width='15' opacity='.7'/>
+    <path d='M74 74C226 92 330 142 400 236' stroke-width='18' opacity='.8'/>
+    <path d='M74 74C244 42 382 66 494 144' stroke-width='10' opacity='.52'/>
+  </g>
+  <text x='46' y='558' fill='#fff3c4' font-family='Arial, Helvetica, sans-serif' font-size='48' font-weight='800' letter-spacing='1'>GOLDEN HOUR</text>
+  <text x='46' y='64' fill='#f8e8b0' font-family='Arial, Helvetica, sans-serif' font-size='17' font-weight='700' letter-spacing='6'>SORA &amp; KIN</text>
+  <rect width='600' height='600' filter='url(#grain)' opacity='.22'/>
+</svg>

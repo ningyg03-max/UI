@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f7edda'/><stop offset='.55' stop-color='#f1dcc6'/><stop offset='1' stop-color='#e7c5b0'/></linearGradient>
+    <linearGradient id='petal1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff8b5c'/><stop offset='1' stop-color='#e44f48'/></linearGradient>
+    <linearGradient id='petal2' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffb96d'/><stop offset='1' stop-color='#ef6b4f'/></linearGradient>
+    <linearGradient id='petal3' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f7d56e'/><stop offset='1' stop-color='#f2975f'/></linearGradient>
+    <filter id='shadow' x='-30%' y='-30%' width='160%' height='160%'><feDropShadow dx='0' dy='20' stdDeviation='18' flood-color='#8b3a33' flood-opacity='.22'/></filter>
+    <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .16'/></feComponentTransfer></filter>
+  </defs>
+  <rect width='600' height='600' fill='url(#bg)'/>
+  <circle cx='112' cy='110' r='72' fill='#ced6b6' opacity='.65'/>
+  <circle cx='516' cy='178' r='98' fill='#f4c5a9' opacity='.55'/>
+  <g transform='translate(300 262)' filter='url(#shadow)'>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal1)' transform='rotate(0)'/>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal2)' transform='rotate(60)'/>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal3)' transform='rotate(120)'/>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal1)' transform='rotate(180)'/>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal2)' transform='rotate(240)'/>
+    <ellipse rx='70' ry='150' cy='-112' fill='url(#petal3)' transform='rotate(300)'/>
+    <circle r='68' fill='#29251f'/><circle r='46' fill='#eab95e'/><circle r='22' fill='#29251f'/>
+  </g>
+  <path d='M48 450C116 414 158 436 206 468C264 506 328 504 388 468C448 432 506 426 564 454' fill='none' stroke='#8b9b7c' stroke-width='3' stroke-linecap='round'/>
+  <text x='46' y='62' fill='#342f29' font-family='Arial, Helvetica, sans-serif' font-size='17' font-weight='700' letter-spacing='5'>MILA JUNE</text>
+  <text x='46' y='544' fill='#29251f' font-family='Georgia, Times New Roman, serif' font-size='66' font-style='italic' letter-spacing='-3'>slow bloom</text>
+  <rect width='600' height='600' filter='url(#grain)' opacity='.18'/>
+</svg>

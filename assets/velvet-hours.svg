@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'>
+  <defs>
+    <radialGradient id='bg' cx='78%' cy='18%' r='95%'>
+      <stop offset='0' stop-color='#ffb55e'/><stop offset='.28' stop-color='#ff5e4d'/><stop offset='.58' stop-color='#9f235e'/><stop offset='1' stop-color='#220b26'/>
+    </radialGradient>
+    <radialGradient id='sun' cx='42%' cy='32%' r='68%'>
+      <stop offset='0' stop-color='#fff0b8'/><stop offset='.32' stop-color='#ffb64f'/><stop offset='.7' stop-color='#ff5358'/><stop offset='1' stop-color='#ad235f'/>
+    </radialGradient>
+    <linearGradient id='hill1' x1='0' x2='1'><stop offset='0' stop-color='#3d123f'/><stop offset='1' stop-color='#8e225c'/></linearGradient>
+    <linearGradient id='hill2' x1='0' x2='1'><stop offset='0' stop-color='#17091d'/><stop offset='1' stop-color='#3a0f35'/></linearGradient>
+    <filter id='blur' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='34'/></filter>
+    <filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 .24'/></feComponentTransfer></filter>
+  </defs>
+  <rect width='600' height='600' fill='url(#bg)'/>
+  <circle cx='450' cy='120' r='170' fill='#ffdf7d' opacity='.42' filter='url(#blur)'/>
+  <circle cx='292' cy='286' r='178' fill='url(#sun)'/>
+  <circle cx='292' cy='286' r='146' fill='none' stroke='#ffe6a6' stroke-opacity='.38' stroke-width='1.5'/>
+  <circle cx='292' cy='286' r='202' fill='none' stroke='#ffd78c' stroke-opacity='.2' stroke-width='1'/>
+  <path d='M-30 392C96 324 200 354 314 398C424 440 510 428 630 362V620H-30Z' fill='url(#hill1)'/>
+  <path d='M-30 452C95 398 219 430 328 472C428 510 524 492 630 440V620H-30Z' fill='url(#hill2)'/>
+  <path d='M0 427C122 376 224 408 334 446C440 482 530 466 600 422' fill='none' stroke='#ffb26f' stroke-opacity='.45' stroke-width='2'/>
+  <path d='M0 480C114 438 230 462 354 502C454 534 544 518 600 484' fill='none' stroke='#ff8d75' stroke-opacity='.25' stroke-width='1.5'/>
+  <g fill='#ffe8bf' opacity='.8'><circle cx='90' cy='104' r='2.2'/><circle cx='156' cy='64' r='1.4'/><circle cx='520' cy='262' r='1.8'/><circle cx='78' cy='268' r='1.2'/></g>
+  <text x='48' y='70' fill='#ffe9c7' font-family='Arial, Helvetica, sans-serif' font-size='17' font-weight='700' letter-spacing='5'>ELARA VALE</text>
+  <text x='46' y='516' fill='#fff4df' font-family='Georgia, Times New Roman, serif' font-size='70' font-style='italic' letter-spacing='-4'>Velvet</text>
+  <text x='46' y='576' fill='#fff4df' font-family='Arial, Helvetica, sans-serif' font-size='37' font-weight='800' letter-spacing='12'>HOURS</text>
+  <rect width='600' height='600' filter='url(#grain)' opacity='.22'/>
+</svg>
